@@ -23,8 +23,8 @@
     <x-doc.section id="acces" titre="1. Qui a accès à ce module">
         <p>
             Le menu <strong>Directions Centrales</strong> (icône 🏢 dans la barre latérale) est réservé aux rôles
-            <strong>superadmin</strong> et <strong>dbcgoq</strong>. Les rôles <em>chef</em> et <em>agent</em> ne voient
-            pas ce menu : ils consultent leur rattachement depuis leur profil.
+            <strong>superadmin</strong>, <strong>dbcgoq</strong> et <strong>service-controle-gestion</strong> (ce dernier sans
+            suppression). Les autres rôles ne voient pas ce menu : ils consultent leur rattachement depuis leur profil.
         </p>
         <div class="overflow-x-auto">
             <table class="min-w-full divide-y divide-slate-200 text-sm dark:divide-slate-700">
@@ -36,9 +36,9 @@
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
-                    <tr><td class="py-2 pr-4">Consulter la liste et les fiches</td><td class="py-2 pr-4 font-mono text-xs">view_departements</td><td class="py-2">superadmin, dbcgoq</td></tr>
-                    <tr><td class="py-2 pr-4">Créer une entité</td><td class="py-2 pr-4 font-mono text-xs">create_departements</td><td class="py-2">superadmin, dbcgoq</td></tr>
-                    <tr><td class="py-2 pr-4">Modifier une entité</td><td class="py-2 pr-4 font-mono text-xs">edit_departements</td><td class="py-2">superadmin, dbcgoq</td></tr>
+                    <tr><td class="py-2 pr-4">Consulter la liste et les fiches</td><td class="py-2 pr-4 font-mono text-xs">view_departements</td><td class="py-2">superadmin, dbcgoq, service-controle-gestion</td></tr>
+                    <tr><td class="py-2 pr-4">Créer une entité</td><td class="py-2 pr-4 font-mono text-xs">create_departements</td><td class="py-2">superadmin, dbcgoq, service-controle-gestion</td></tr>
+                    <tr><td class="py-2 pr-4">Modifier une entité</td><td class="py-2 pr-4 font-mono text-xs">edit_departements</td><td class="py-2">superadmin, dbcgoq, service-controle-gestion</td></tr>
                     <tr><td class="py-2 pr-4">Supprimer une entité</td><td class="py-2 pr-4 font-mono text-xs">delete_departements</td><td class="py-2">superadmin, dbcgoq</td></tr>
                 </tbody>
             </table>
@@ -304,7 +304,7 @@
 
     <x-doc.section id="impacts" titre="11. Ce que la structure détermine ailleurs dans LEAC" chapo="L'organigramme n'est pas un simple annuaire : il pilote la visibilité et le circuit de validation.">
         <ul class="list-disc space-y-1.5 pl-5">
-            <li><strong>Périmètre de consultation</strong> : un <em>chef</em> voit son entité <strong>et tout son sous-arbre</strong> (directions centrales et services rattachés, à toute profondeur) ; un <em>agent</em> ne voit que son entité.</li>
+            <li><strong>Périmètre de consultation</strong> : un <em>responsable de programme</em> voit son entité <strong>et tout son sous-arbre</strong> (directions centrales et services rattachés, à toute profondeur) ; la cellule <em>suivi &amp; évaluation</em> voit son entité ; un <em>chef de service</em> voit ses propres saisies (détail au chapitre <a href="{{ route('documentation.utilisateurs') }}#perimetre" class="font-medium underline">Utilisateurs</a>).</li>
             <li><strong>Circuit de validation montant</strong> : une activité soumise remonte au responsable du niveau supérieur défini par le rattachement. Un rattachement erroné envoie donc les validations au mauvais interlocuteur.</li>
             <li><strong>Répartitions du tableau de bord et analyse budgétaire</strong> : les vues « par structure » s'appuient sur ces entités.</li>
             <li><strong>Listes déroulantes</strong> : seules les entités <strong>actives</strong> sont proposées lors de la création ou modification d'un utilisateur.</li>

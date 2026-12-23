@@ -30,18 +30,20 @@
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
-                    <tr><td class="py-2 pr-4">Consulter la liste et les fiches</td><td class="py-2 pr-4 font-mono text-xs">view_activites</td><td class="py-2">superadmin, dbcgoq, chef, agent, agent-planification, suivi-evaluation</td></tr>
-                    <tr><td class="py-2 pr-4">Créer une activité</td><td class="py-2 pr-4 font-mono text-xs">create_activites</td><td class="py-2">superadmin, dbcgoq, chef, agent-planification</td></tr>
-                    <tr><td class="py-2 pr-4">Modifier / supprimer une activité</td><td class="py-2 pr-4 font-mono text-xs">edit_activites / delete_activites</td><td class="py-2">superadmin, dbcgoq, et son auteur (chef/agent-planification) tant qu'elle reste modifiable</td></tr>
-                    <tr><td class="py-2 pr-4">Soumettre pour validation</td><td class="py-2 pr-4 font-mono text-xs">submit_activites</td><td class="py-2">superadmin, dbcgoq, chef, agent-planification</td></tr>
+                    <tr><td class="py-2 pr-4">Consulter la liste et les fiches</td><td class="py-2 pr-4 font-mono text-xs">view_activites</td><td class="py-2">superadmin, dbcgoq, service-controle-gestion, responsable-programme, chef-service, agent-planification, suivi-evaluation</td></tr>
+                    <tr><td class="py-2 pr-4">Créer une activité</td><td class="py-2 pr-4 font-mono text-xs">create_activites</td><td class="py-2">superadmin, dbcgoq, service-controle-gestion, responsable-programme, chef-service, agent-planification</td></tr>
+                    <tr><td class="py-2 pr-4">Modifier / supprimer une activité</td><td class="py-2 pr-4 font-mono text-xs">edit_activites / delete_activites</td><td class="py-2">dbcgoq et service-controle-gestion ; le responsable de programme sur son entité et ses sous-entités jusqu'à l'arbitrage (brouillon, rejetée ou en attente) ; le chef de service et la cellule planification sur leur entité tant que l'activité n'est pas soumise</td></tr>
+                    <tr><td class="py-2 pr-4">Soumettre pour validation</td><td class="py-2 pr-4 font-mono text-xs">submit_activites</td><td class="py-2">dbcgoq, service-controle-gestion, et le responsable de programme pour son entité et les services qu'elle chapeaute. Le chef de service ne soumet que si son service est rattaché directement à la Direction générale ; la cellule planification ne soumet pas.</td></tr>
                 </tbody>
             </table>
         </div>
         <p>
-            Un <em>agent</em> (rôle seul, sans <em>chef</em> ni <em>dbcgoq</em>) ne voit que <strong>ses propres
-            saisies</strong>. Un <em>chef</em> voit toute son entité et son sous-arbre. Les rôles
-            <em>agent-planification</em> et <em>suivi-evaluation</em> sont cantonnés à leur propre entité (sans
-            sous-arbre). La validation elle-même — accorder ou refuser une activité — se passe dans le module
+            Un <em>chef de service</em> (sans rôle plus large) ne voit que <strong>ses propres saisies</strong>. Un
+            <em>responsable de programme</em> voit toute son entité et son sous-arbre. La cellule <em>suivi &amp;
+            évaluation</em> voit son entité. La <em>cellule planification</em>, le <em>contrôle de gestion</em>, la
+            DBCGOQ et le superadmin voient toutes les entités, brouillons compris ; la cellule planification n'agit
+            toutefois (pièces jointes, soumission) que sur son entité. En consultation, toute activité <strong>validée</strong>
+            est en plus visible de tous. La validation elle-même — accorder ou refuser une activité — se passe dans le module
             <a href="{{ route('documentation.validation') }}" class="underline">Validation</a>, pas ici.
         </p>
     </x-doc.section>
@@ -95,6 +97,11 @@
             <li>Choisissez la <strong>structure porteuse</strong> et, si besoin, une ou plusieurs <strong>structures intervenantes</strong>.</li>
             <li>Enregistrez en <strong>brouillon</strong> : message « Activité créée avec succès. » — puis soumettez quand elle est prête (§8).</li>
         </ol>
+        <x-doc.astuce type="attention">
+            Passé la <strong>date limite de saisie</strong> de l'exercice actif (voir le chapitre
+            <a href="{{ route('documentation.exercices') }}" class="font-medium underline">Exercices</a>), seuls la DBCGOQ et
+            le service contrôle de gestion peuvent encore créer une activité. Le jour de la date limite reste ouvert.
+        </x-doc.astuce>
     </x-doc.section>
 
     <x-doc.section id="champs" titre="5. Détail des champs">
@@ -126,7 +133,8 @@
         <p>
             Une activité imprévue (hors PTA initial) s'ajoute depuis la page
             <a href="{{ route('documentation.suivi') }}" class="underline">Suivi</a> via le bouton
-            « + Activité non programmée ». Elle diffère du flux normal sur plusieurs points :
+            « + Activité non programmée ». Ce bouton est réservé à la DBCGOQ, au service contrôle de gestion et à la
+            cellule suivi &amp; évaluation. Elle diffère du flux normal sur plusieurs points :
         </p>
         <ul class="list-disc space-y-1.5 pl-5">
             <li>Elle n'exige <strong>ni extrant</strong>, ni chronogramme, ni structures intervenantes : elle se rattache directement à l'exercice actif.</li>
@@ -152,7 +160,7 @@
     <x-doc.section id="soumission" titre="8. Modifier & soumettre">
         <p>Le bouton porte le libellé <strong>« Soumettre »</strong>, ou <strong>« Re-soumettre »</strong> si l'activité a déjà été rejetée une fois. Il n'apparaît que si l'activité est encore soumettable et que vous en avez la permission.</p>
         <ul class="list-disc space-y-1.5 pl-5">
-            <li>Soumettre fait passer l'activité en <strong>En attente</strong>, horodate la soumission, et notifie les chefs de la structure porteuse (à défaut, tous les validateurs).</li>
+            <li>Soumettre fait passer l'activité en <strong>En attente</strong>, horodate la soumission, et notifie les responsables de programme de la structure porteuse et de son entité parente, qui valide (à défaut, la DBCGOQ et le superadmin).</li>
             <li>Si l'activité ne peut pas être soumise (statut incompatible), le message « Impossible de soumettre cette activité. » s'affiche.</li>
             <li>Succès : « Activité soumise avec succès. »</li>
         </ul>
@@ -172,7 +180,7 @@
 
     <x-doc.section id="notifications" titre="10. Notifications liées à ce module">
         <ul class="list-disc space-y-1.5 pl-5">
-            <li><strong>Soumission</strong> : le(s) chef(s) de la structure porteuse (ou les validateurs) sont notifiés qu'une activité attend leur décision.</li>
+            <li><strong>Soumission</strong> : les responsables de programme de la structure porteuse et de son entité parente (ou, à défaut, la DBCGOQ) sont notifiés qu'une activité attend leur décision.</li>
             <li><strong>Validation / Refus</strong> : l'auteur de l'activité est notifié, avec le motif en cas de refus.</li>
             <li><strong>Changement de coût</strong> : si une modification (y compris un arbitrage) change le coût d'une activité, le responsable de la structure porteuse et le directeur de la Direction Centrale de rattachement en sont notifiés.</li>
         </ul>

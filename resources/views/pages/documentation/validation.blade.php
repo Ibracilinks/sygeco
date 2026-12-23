@@ -5,7 +5,7 @@
     current="validation"
 >
     <x-slot:sommaire>
-        <x-doc.lien-sommaire ancre="acces">1. Qui a accès & périmètre du chef</x-doc.lien-sommaire>
+        <x-doc.lien-sommaire ancre="acces">1. Qui a accès & périmètre du responsable</x-doc.lien-sommaire>
         <x-doc.lien-sommaire ancre="index">2. Écran « Validations »</x-doc.lien-sommaire>
         <x-doc.lien-sommaire ancre="entite">3. Écran d'arbitrage d'une entité</x-doc.lien-sommaire>
         <x-doc.lien-sommaire ancre="fiche">4. Fiche d'une activité en attente</x-doc.lien-sommaire>
@@ -18,11 +18,17 @@
         <x-doc.lien-sommaire ancre="pratiques">11. Bonnes pratiques</x-doc.lien-sommaire>
     </x-slot:sommaire>
 
-    <x-doc.section id="acces" titre="1. Qui a accès à ce module & périmètre exact du chef">
+    <x-doc.section id="acces" titre="1. Qui a accès à ce module & périmètre exact du responsable de programme">
         <p>
             Le module <strong>Validation</strong> est accessible aux rôles <strong>superadmin</strong>,
-            <strong>dbcgoq</strong> et <strong>chef</strong>. Ni <em>agent</em>, ni <em>agent-planification</em>, ni
-            <em>suivi-evaluation</em> n'y accèdent.
+            <strong>dbcgoq</strong> et <strong>responsable-programme</strong>. Ni le <em>chef de service</em>, ni la
+            cellule <em>planification</em>, ni la cellule <em>suivi &amp; évaluation</em>, ni le <em>contrôle de gestion</em>,
+            ni le <em>chargé des missions</em> n'y accèdent.
+        </p>
+        <p>
+            Le menu <strong>« Arbitrage / Validation »</strong> n'est affiché qu'à la DBCGOQ et au superadmin. Le
+            responsable de programme y accède par le lien de la notification « activité soumise » (e-mail ou cloche),
+            qui ouvre directement la fiche de l'activité à valider.
         </p>
         <div class="overflow-x-auto">
             <table class="min-w-full divide-y divide-slate-200 text-sm dark:divide-slate-700">
@@ -34,7 +40,7 @@
                 </thead>
                 <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
                     <tr><td class="py-2 pr-4 font-medium text-slate-800 dark:text-slate-100">superadmin / dbcgoq</td><td class="py-2">Toutes les activités en attente, sans restriction.</td></tr>
-                    <tr><td class="py-2 pr-4 font-medium text-slate-800 dark:text-slate-100">chef</td><td class="py-2">Uniquement les activités des entités <strong>directement rattachées</strong> sous la sienne (ses « enfants » dans l'organigramme) — pas ses propres activités, ni celles de ses « petits-enfants » (déjà concentrées plus haut, voir ci-dessous).</td></tr>
+                    <tr><td class="py-2 pr-4 font-medium text-slate-800 dark:text-slate-100">responsable-programme</td><td class="py-2">Uniquement les activités des entités <strong>directement rattachées</strong> sous la sienne (ses « enfants » dans l'organigramme) — pas ses propres activités, ni celles de ses « petits-enfants » (déjà concentrées plus haut, voir ci-dessous).</td></tr>
                 </tbody>
             </table>
         </div>
@@ -45,7 +51,7 @@
             voit et arbitre ces activités, pas un éventuel responsable du service lui-même.
         </x-doc.astuce>
         <x-doc.astuce>
-            Nuance à retenir : la liste des entités à arbitrer (écran « Validations ») ne montre au chef que ses
+            Nuance à retenir : la liste des entités à arbitrer (écran « Validations ») ne montre au responsable de programme que ses
             entités <strong>enfants directes</strong> ; mais une fois entré dans le détail d'une entité (§3), il en
             voit tout le <strong>sous-arbre</strong>, afin que les activités des services rattachés à une direction
             centrale restent visibles au même endroit.

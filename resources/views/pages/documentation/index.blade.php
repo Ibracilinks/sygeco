@@ -14,7 +14,7 @@
         <x-doc.lien-sommaire ancre="activites">7. Activités</x-doc.lien-sommaire>
         <x-doc.lien-sommaire ancre="validation">8. Validation</x-doc.lien-sommaire>
         <x-doc.lien-sommaire ancre="suivi">9. Suivi & évaluation</x-doc.lien-sommaire>
-        <x-doc.lien-sommaire ancre="budget">10. Analyse budgétaire</x-doc.lien-sommaire>
+        <x-doc.lien-sommaire ancre="budget">10. Analyses &amp; journal</x-doc.lien-sommaire>
         <x-doc.lien-sommaire ancre="notifications">11. Notifications</x-doc.lien-sommaire>
         <x-doc.lien-sommaire ancre="faq">12. Questions fréquentes</x-doc.lien-sommaire>
     </x-slot:sommaire>
@@ -93,22 +93,42 @@
                     <tr>
                         <td class="py-2 pr-4 font-medium text-slate-800 dark:text-slate-100">superadmin</td>
                         <td class="py-2 pr-4 text-slate-500 dark:text-slate-400">Global</td>
-                        <td class="py-2">Paramétrage complet : utilisateurs, structures, exercices, référentiel de planification.</td>
+                        <td class="py-2">Équipe informatique : toutes les permissions, suppressions et journal d'activité compris.</td>
                     </tr>
                     <tr>
                         <td class="py-2 pr-4 font-medium text-slate-800 dark:text-slate-100">dbcgoq</td>
                         <td class="py-2 pr-4 text-slate-500 dark:text-slate-400">Global</td>
-                        <td class="py-2">Consolidation, validation finale, analyse budgétaire, ouverture des périodes de suivi. Mêmes permissions que superadmin.</td>
+                        <td class="py-2">Pilote métier : paramétrage, consolidation, validation finale, arbitrage, barèmes des missions, analyses, ouverture des périodes. Mêmes permissions que superadmin.</td>
                     </tr>
                     <tr>
-                        <td class="py-2 pr-4 font-medium text-slate-800 dark:text-slate-100">chef</td>
-                        <td class="py-2 pr-4 text-slate-500 dark:text-slate-400">Sa structure & ses sous-structures</td>
-                        <td class="py-2">Saisie, soumission, validation montante des activités de son périmètre. Consultation seule du référentiel.</td>
+                        <td class="py-2 pr-4 font-medium text-slate-800 dark:text-slate-100">service-controle-gestion</td>
+                        <td class="py-2 pr-4 text-slate-500 dark:text-slate-400">Toutes les entités</td>
+                        <td class="py-2">Planification et suivi &amp; évaluation sur toutes les entités ; administration du référentiel sans suppression ; analyse budgétaire, analyse des activités, SAP Cloud Analytics.</td>
                     </tr>
                     <tr>
-                        <td class="py-2 pr-4 font-medium text-slate-800 dark:text-slate-100">agent</td>
+                        <td class="py-2 pr-4 font-medium text-slate-800 dark:text-slate-100">responsable-programme</td>
+                        <td class="py-2 pr-4 text-slate-500 dark:text-slate-400">Sa structure &amp; ses sous-structures</td>
+                        <td class="py-2">Saisie et soumission des activités de son périmètre, validation et arbitrage des activités de ses entités enfants, suivi d'exécution. Consultation seule du référentiel.</td>
+                    </tr>
+                    <tr>
+                        <td class="py-2 pr-4 font-medium text-slate-800 dark:text-slate-100">chef-service</td>
+                        <td class="py-2 pr-4 text-slate-500 dark:text-slate-400">Ses propres saisies</td>
+                        <td class="py-2">Saisie des activités de son service ; la soumission revient au responsable de programme (sauf service rattaché à la DG) ; consultation du suivi.</td>
+                    </tr>
+                    <tr>
+                        <td class="py-2 pr-4 font-medium text-slate-800 dark:text-slate-100">agent-planification</td>
+                        <td class="py-2 pr-4 text-slate-500 dark:text-slate-400">Toutes les activités (actions limitées à son entité)</td>
+                        <td class="py-2">Saisie et modification de la programmation de son entité (sans soumission), analyse des activités. Ni évaluation, ni arbitrage, ni administration.</td>
+                    </tr>
+                    <tr>
+                        <td class="py-2 pr-4 font-medium text-slate-800 dark:text-slate-100">suivi-evaluation</td>
                         <td class="py-2 pr-4 text-slate-500 dark:text-slate-400">Son entité</td>
-                        <td class="py-2">Consultation et saisie des activités de son entité.</td>
+                        <td class="py-2">Suivi d'exécution, évaluations mi-parcours et fin d'année, indicateurs, justificatifs. Lecture seule sur le PTA.</td>
+                    </tr>
+                    <tr>
+                        <td class="py-2 pr-4 font-medium text-slate-800 dark:text-slate-100">service-budget</td>
+                        <td class="py-2 pr-4 text-slate-500 dark:text-slate-400">Missions uniquement</td>
+                        <td class="py-2">Ordres de mission (création, modification, suppression, PDF) et analyse des missions.</td>
                     </tr>
                 </tbody>
             </table>
@@ -122,9 +142,15 @@
     <x-doc.section id="connexion" titre="4. Connexion & profil">
         <ol class="list-decimal space-y-2 pl-5">
             <li>Saisissez votre adresse e-mail professionnelle et votre mot de passe sur l'écran de connexion.</li>
+            <li>Si vous vous connectez avec un <strong>mot de passe provisoire</strong> (e-mail de bienvenue, réinitialisation ou ouverture d'un exercice), LEAC vous conduit d'office à la page <strong>Sécurité</strong> : choisissez votre propre mot de passe pour accéder à l'application.</li>
             <li>Accédez à votre profil via le menu en bas de la barre latérale (votre nom) → <strong>Paramètres</strong>.</li>
-            <li>Vous pouvez y modifier vos informations, votre mot de passe et vos préférences d'affichage (thème clair/sombre).</li>
+            <li>Vous pouvez y modifier vos informations (Profil), votre mot de passe et la <strong>double authentification</strong> (Sécurité), ainsi que le thème clair ou sombre (Apparence).</li>
         </ol>
+        <x-doc.astuce>
+            Mot de passe oublié : utilisez le lien « Mot de passe oublié ? » de l'écran de connexion, ou demandez à la
+            DBCGOQ ou au service contrôle de gestion d'utiliser le bouton « Réinitialiser le mot de passe » de votre fiche.
+            Un nouveau mot de passe provisoire vous est alors envoyé par e-mail.
+        </x-doc.astuce>
     </x-doc.section>
 
     <x-doc.section id="dashboard" titre="5. Tableau de bord" chapo="Le tableau de bord synthétise l'exercice sélectionné :">
@@ -134,7 +160,7 @@
             <li><strong>Évolution du chronogramme</strong> : volume d'activités planifiées et dynamique budgétaire par période (T1 → T4).</li>
             <li><strong>Répartitions</strong> : budget par objectif, activités par statut, par période du chronogramme et par structure.</li>
         </ul>
-        <x-doc.astuce>Utilisez le sélecteur d'exercice pour changer d'année de référence.</x-doc.astuce>
+        <x-doc.astuce>Utilisez le sélecteur d'exercice pour changer d'année de référence : le choix s'applique à toute l'application (objectifs, extrants, activités…) pour votre session. Le chargé des missions (service-budget), qui ne suit pas le PTA, arrive directement sur ses missions.</x-doc.astuce>
     </x-doc.section>
 
     <x-doc.section id="planification" titre="6. Planification (PTA)" chapo="Le cadre logique se structure en cascade, de l'objectif stratégique jusqu'à l'activité :">
@@ -166,7 +192,7 @@
     <x-doc.section id="activites" titre="7. Gestion des activités">
         <h3 class="text-sm font-semibold text-slate-800 dark:text-slate-100">Créer une activité</h3>
         <ol class="list-decimal space-y-1.5 pl-5">
-            <li>Depuis le menu <strong>Activités → Ajouter</strong>, sélectionnez l'extrant de rattachement.</li>
+            <li>Depuis le menu <strong>Programmation / Planification → Ajouter</strong>, sélectionnez l'extrant de rattachement.</li>
             <li>Renseignez l'intitulé, le coût (FCFA), l'indicateur objectivement vérifiable et le moyen de vérification.</li>
             <li>Cochez les périodes du chronogramme prévues (T1 à T4).</li>
             <li>Enregistrez en <strong>brouillon</strong>, puis soumettez pour validation.</li>
@@ -198,7 +224,7 @@
             <li>Chaque action est tracée dans l'historique de validation de l'activité.</li>
         </ul>
         <x-doc.astuce>
-            Écrans, périmètre exact du chef et arbitrage détaillés dans le chapitre
+            Écrans, périmètre exact du responsable de programme et arbitrage détaillés dans le chapitre
             <a href="{{ route('documentation.validation') }}" class="font-medium underline">✅ Validation</a>.
         </x-doc.astuce>
     </x-doc.section>
@@ -206,9 +232,9 @@
     <x-doc.section id="suivi" titre="9. Suivi & évaluation">
         <p>
             Depuis la page <strong>Suivi</strong> (mi-parcours ou fin d'année) ou le détail d'une activité, cliquez sur
-            <strong>« ✎ Renseigner l'évaluation »</strong> pour ouvrir la fenêtre de saisie. La saisie de l'exécution
-            reste <strong>ouverte en permanence</strong> : les dates de mi-parcours et d'évaluation réglées sur
-            l'exercice n'affichent qu'un bandeau indicatif, elles ne ferment jamais le formulaire.
+            <strong>« ✎ Renseigner l'évaluation »</strong> pour ouvrir la fenêtre de saisie. La saisie est possible
+            <strong>jusqu'à la date de fin</strong> de la fenêtre de mi-parcours ou d'évaluation réglée sur l'exercice ;
+            passé cette date, seuls la DBCGOQ et le service contrôle de gestion peuvent encore la renseigner.
         </p>
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div class="rounded-lg border border-slate-200 p-4 dark:border-slate-700">
@@ -217,7 +243,7 @@
             </div>
             <div class="rounded-lg border border-slate-200 p-4 dark:border-slate-700">
                 <p class="text-sm font-medium text-slate-800 dark:text-slate-100">Budget utilisé</p>
-                <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Montant réellement consommé ; visible uniquement pour superadmin/dbcgoq.</p>
+                <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Montant réellement consommé ; saisi uniquement par superadmin/dbcgoq.</p>
             </div>
             <div class="rounded-lg border border-slate-200 p-4 dark:border-slate-700">
                 <p class="text-sm font-medium text-slate-800 dark:text-slate-100">Valeur de l'indicateur</p>
@@ -234,19 +260,34 @@
         </x-doc.astuce>
     </x-doc.section>
 
-    <x-doc.section id="budget" titre="10. Analyse budgétaire">
-        <p>
-            Réservée aux profils de consolidation (DBCGOQ / super administrateur), la page d'analyse budgétaire
-            offre une vue transversale : répartition par structure, par objectif, distribution par tranches de coût
-            et comparaison planifié / consommé.
-        </p>
+    <x-doc.section id="budget" titre="10. Analyses &amp; journal" chapo="Plusieurs écrans d'analyse complètent le tableau de bord, chacun réservé aux profils qui en ont besoin.">
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-slate-200 text-sm dark:divide-slate-700">
+                <thead>
+                    <tr class="text-left text-xs uppercase tracking-wide text-slate-400">
+                        <th class="py-2 pr-4">Écran</th>
+                        <th class="py-2 pr-4">Rôles</th>
+                        <th class="py-2">Contenu</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                    <tr><td class="py-2 pr-4 font-medium text-slate-800 dark:text-slate-100">Analyse budgétaire</td><td class="py-2 pr-4">superadmin, dbcgoq, service-controle-gestion</td><td class="py-2">Vue transversale : répartition par structure et par objectif, tranches de coût, comparaison planifié / consommé.</td></tr>
+                    <tr><td class="py-2 pr-4 font-medium text-slate-800 dark:text-slate-100">Analyse des activités</td><td class="py-2 pr-4">superadmin, dbcgoq, service-controle-gestion, agent-planification</td><td class="py-2">Indicateurs de la programmation de l'exercice actif, toutes entités, et repérage des <strong>doublons potentiels</strong>.</td></tr>
+                    <tr><td class="py-2 pr-4 font-medium text-slate-800 dark:text-slate-100">Analyse des missions</td><td class="py-2 pr-4">superadmin, dbcgoq, service-budget</td><td class="py-2">Statistiques des missions de toutes les structures : destinations, carburant, dépenses par poste, doublons potentiels.</td></tr>
+                    <tr><td class="py-2 pr-4 font-medium text-slate-800 dark:text-slate-100">SAP Cloud Analytics</td><td class="py-2 pr-4">dbcgoq, service-controle-gestion</td><td class="py-2">Les données du tableau de bord dans une présentation autonome, à la manière de SAP Analytics Cloud (ouverte dans un nouvel onglet).</td></tr>
+                    <tr><td class="py-2 pr-4 font-medium text-slate-800 dark:text-slate-100">Journal</td><td class="py-2 pr-4">superadmin, dbcgoq</td><td class="py-2">Toutes les opérations tracées (auteur, objet, événement), avec recherche et filtres.</td></tr>
+                </tbody>
+            </table>
+        </div>
     </x-doc.section>
 
     <x-doc.section id="notifications" titre="11. Notifications">
         <p>
-            Vous êtes notifié (en application et par e-mail) lors des événements clés : soumission d'une activité,
-            validation ou rejet, changement de budget, ouverture d'une période d'évaluation. La cloche de
-            notifications regroupe les alertes non lues ; vous pouvez les marquer comme lues individuellement ou en bloc.
+            Vous êtes notifié (en application et par e-mail) lors des événements clés : bienvenue, ouverture de la saisie
+            et relances avant la date limite, soumission d'une activité, validation, rejet ou arbitrage, changement de
+            budget, ouverture du mi-parcours et de l'évaluation, rappel de fin de trimestre, réinitialisation du mot de
+            passe. La cloche de notifications regroupe les alertes non lues ; vous pouvez les marquer comme lues
+            individuellement ou en bloc, et les supprimer. Les missions ne déclenchent aucune notification.
         </p>
     </x-doc.section>
 
@@ -254,7 +295,7 @@
         <div class="space-y-3">
             <details class="rounded-lg border border-slate-200 p-4 dark:border-slate-700">
                 <summary class="cursor-pointer font-medium text-slate-800 dark:text-slate-100">Je ne peux pas saisir l'exécution d'une activité.</summary>
-                <p class="mt-2">La saisie n'est possible que pendant les périodes de mi-parcours ou d'évaluation ouvertes par le DBCGOQ. Un bandeau vous indique l'état de la fenêtre sur la page Suivi.</p>
+                <p class="mt-2">Vérifiez trois points : la fenêtre de la période ne doit pas être close (bandeau « Saisie … close » en haut de la page Suivi ; seuls la DBCGOQ et le contrôle de gestion saisissent après la date de fin) : l'activité doit être <strong>validée</strong> ; votre rôle doit permettre l'évaluation (superadmin, dbcgoq, service-controle-gestion, responsable-programme ou suivi-evaluation). Un chef-service consulte le suivi sans le renseigner.</p>
             </details>
             <details class="rounded-lg border border-slate-200 p-4 dark:border-slate-700">
                 <summary class="cursor-pointer font-medium text-slate-800 dark:text-slate-100">Mon activité a été rejetée, que faire ?</summary>
@@ -262,11 +303,15 @@
             </details>
             <details class="rounded-lg border border-slate-200 p-4 dark:border-slate-700">
                 <summary class="cursor-pointer font-medium text-slate-800 dark:text-slate-100">Je ne vois pas toutes les activités.</summary>
-                <p class="mt-2">Votre périmètre d'affichage dépend de votre structure : un chef voit son sous-arbre, un agent voit son entité. Les filtres en haut de liste permettent d'affiner l'affichage.</p>
+                <p class="mt-2">Votre périmètre dépend de votre rôle et de votre structure : un responsable de programme voit son sous-arbre, la cellule suivi &amp; évaluation son entité, un chef de service ses propres saisies. Toutes les activités validées restent visibles de tous en consultation. Les filtres en haut de liste permettent d'affiner l'affichage.</p>
             </details>
             <details class="rounded-lg border border-slate-200 p-4 dark:border-slate-700">
                 <summary class="cursor-pointer font-medium text-slate-800 dark:text-slate-100">Je ne vois pas les menus « Directions Centrales » et « Utilisateurs ».</summary>
-                <p class="mt-2">Ces deux menus sont réservés aux rôles <strong>superadmin</strong> et <strong>dbcgoq</strong>. Les autres profils n'y ont pas accès, même en lecture.</p>
+                <p class="mt-2">Ces deux menus sont réservés aux rôles <strong>superadmin</strong>, <strong>dbcgoq</strong> et <strong>service-controle-gestion</strong>. Les autres profils n'y ont pas accès, même en lecture.</p>
+            </details>
+            <details class="rounded-lg border border-slate-200 p-4 dark:border-slate-700">
+                <summary class="cursor-pointer font-medium text-slate-800 dark:text-slate-100">Je suis responsable de programme et je ne vois pas le menu « Arbitrage / Validation ».</summary>
+                <p class="mt-2">Ce menu n'est affiché qu'à la DBCGOQ et au superadmin. Vous accédez aux activités à valider par le lien de la notification « activité soumise » (e-mail ou cloche), qui ouvre directement l'écran de validation.</p>
             </details>
         </div>
     </x-doc.section>

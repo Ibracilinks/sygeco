@@ -31,26 +31,31 @@
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
-                    <tr><td class="py-2 pr-4">Consulter la liste et les fiches</td><td class="py-2 pr-4 font-mono text-xs">view_missions</td><td class="py-2">superadmin, dbcgoq, service-budget (chef selon paramétrage, voir ci-dessous)</td></tr>
-                    <tr><td class="py-2 pr-4">Créer / modifier une mission</td><td class="py-2 pr-4 font-mono text-xs">create_missions / edit_missions</td><td class="py-2">superadmin, dbcgoq, service-budget (chef selon paramétrage)</td></tr>
+                    <tr><td class="py-2 pr-4">Consulter la liste et les fiches</td><td class="py-2 pr-4 font-mono text-xs">view_missions</td><td class="py-2">superadmin, dbcgoq, service-budget</td></tr>
+                    <tr><td class="py-2 pr-4">Créer / modifier une mission</td><td class="py-2 pr-4 font-mono text-xs">create_missions / edit_missions</td><td class="py-2">superadmin, dbcgoq, service-budget</td></tr>
                     <tr><td class="py-2 pr-4">Supprimer une mission</td><td class="py-2 pr-4 font-mono text-xs">delete_missions</td><td class="py-2">superadmin, dbcgoq, service-budget</td></tr>
-                    <tr><td class="py-2 pr-4">Générer le PDF</td><td class="py-2 pr-4 font-mono text-xs">generate_missions_pdf</td><td class="py-2">superadmin, dbcgoq, service-budget (chef selon paramétrage)</td></tr>
+                    <tr><td class="py-2 pr-4">Générer le PDF</td><td class="py-2 pr-4 font-mono text-xs">generate_missions_pdf</td><td class="py-2">superadmin, dbcgoq, service-budget</td></tr>
+                    <tr><td class="py-2 pr-4">Analyse des missions</td><td class="py-2 pr-4 font-mono text-xs">—</td><td class="py-2">superadmin, dbcgoq, service-budget</td></tr>
                     <tr><td class="py-2 pr-4">Réviser les barèmes</td><td class="py-2 pr-4 font-mono text-xs">—</td><td class="py-2">superadmin, dbcgoq uniquement</td></tr>
                 </tbody>
             </table>
         </div>
         <x-doc.astuce>
             Le rôle <strong>service-budget</strong> est le profil dédié à ce module : il n'a accès, dans toute
-            l'application, qu'aux missions (créer, modifier, supprimer, générer le PDF), et n'accède ni aux barèmes ni
-            à aucun autre module.
+            l'application, qu'aux missions (créer, modifier, supprimer, générer le PDF) et à l'<strong>analyse des
+            missions</strong>. Il n'accède ni aux barèmes ni à aucun autre module, et arrive directement sur ses missions à
+            la connexion.
         </x-doc.astuce>
         <x-doc.astuce type="attention">
-            Le rôle <strong>chef</strong> peut techniquement ouvrir les écrans du module (la route l'y autorise), mais
-            l'affichage des boutons Créer/Modifier/Supprimer/Générer PDF dépend ensuite des permissions réellement
-            attribuées à ce rôle sur votre installation — elles peuvent varier d'un paramétrage à l'autre. Si un chef
-            ne voit aucun bouton d'action sur ce module, c'est un point à vérifier auprès de l'administrateur plutôt
-            qu'une anomalie de l'écran.
+            Le rôle <strong>responsable-programme</strong> n'a pas, par défaut, les permissions du module Missions : le
+            menu ne lui est pas proposé. Si une direction doit établir ses propres ordres de mission, la DBCGOQ peut attribuer
+            le rôle <strong>service-budget</strong> au compte concerné, en plus de son rôle habituel.
         </x-doc.astuce>
+        <p>
+            <strong>Analyse des missions</strong> : vue d'ensemble des missions de toutes les structures —
+            destinations, carburant, dépenses par poste et doublons potentiels — réservée au chargé des missions, à la
+            DBCGOQ et au superadmin.
+        </p>
         <p>Les barèmes (module <a href="#baremes" class="underline">Barèmes des missions</a>) restent, eux, strictement réservés à superadmin et dbcgoq.</p>
     </x-doc.section>
 
@@ -209,8 +214,8 @@
             <li>Enregistrez avec le bouton de mise à jour : message « Barèmes des missions mis à jour. »</li>
         </ul>
         <x-doc.astuce type="interdit">
-            Ce module est <strong>inaccessible au rôle service-budget</strong> et au rôle <em>chef</em> — un chef qui
-            tente d'y accéder se voit refuser l'accès. La révision des barèmes reste une prérogative exclusive de
+            Ce module est <strong>inaccessible au rôle service-budget</strong> comme à tous les autres rôles —
+            une tentative d'accès est refusée. La révision des barèmes reste une prérogative exclusive de
             superadmin et dbcgoq.
         </x-doc.astuce>
     </x-doc.section>
