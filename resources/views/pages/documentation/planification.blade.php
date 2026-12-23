@@ -26,21 +26,21 @@
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
-                    <tr><td class="py-2 pr-4">Consulter (liste et fiches) les objectifs, résultats et extrants</td><td class="py-2">superadmin, dbcgoq, chef, agent-planification, suivi-evaluation</td></tr>
-                    <tr><td class="py-2 pr-4">Créer, modifier, supprimer, activer/désactiver un objectif ou un extrant</td><td class="py-2">superadmin, dbcgoq</td></tr>
-                    <tr><td class="py-2 pr-4">Créer, modifier, supprimer, activer/désactiver un résultat</td><td class="py-2">dbcgoq uniquement</td></tr>
+                    <tr><td class="py-2 pr-4">Consulter (liste et fiches) les objectifs, résultats et extrants</td><td class="py-2">superadmin, dbcgoq, service-controle-gestion, responsable-programme, agent-planification, suivi-evaluation</td></tr>
+                    <tr><td class="py-2 pr-4">Créer, modifier, activer/désactiver un objectif, un résultat ou un extrant</td><td class="py-2">superadmin, dbcgoq, service-controle-gestion</td></tr>
+                    <tr><td class="py-2 pr-4">Supprimer un objectif, un résultat ou un extrant</td><td class="py-2">superadmin, dbcgoq</td></tr>
                 </tbody>
             </table>
         </div>
         <x-doc.astuce type="attention">
-            Sur les <strong>résultats</strong>, seul le rôle <strong>dbcgoq</strong> voit apparaître les boutons
-            « Nouveau résultat », « Modifier » et « Supprimer » — même un compte superadmin ne les verra pas. Si vous
-            devez créer ou modifier un résultat et que vous ne voyez pas ces boutons, demandez à un utilisateur dbcgoq
-            de s'en charger.
+            Le <strong>service contrôle de gestion</strong> administre le cadre logique <strong>sans suppression</strong> :
+            il ne voit pas les boutons « Supprimer ». Les boutons de création et de modification n'apparaissent que si
+            votre rôle détient la permission correspondante.
         </x-doc.astuce>
         <p>
-            Un <em>chef</em> qui consulte la liste ne voit que les objectifs/résultats/extrants portant au moins une
-            activité de son entité ; la fiche d'un élément hors de son périmètre lui est inaccessible (page introuvable).
+            Pour un <em>responsable de programme</em>, les activités affichées dans les fiches (objectif, résultat,
+            extrant) sont ramenées à son périmètre : son entité et les services qu'elle chapeaute. Le chef de service
+            et le chargé des missions n'ont pas accès à ce module.
         </p>
     </x-doc.section>
 
@@ -182,8 +182,8 @@
                 <p class="mt-2">Retirez ou déplacez d'abord les enfants directs, ou désactivez l'élément plutôt que de le supprimer (voir §6).</p>
             </details>
             <details class="rounded-lg border border-slate-200 p-4 dark:border-slate-700">
-                <summary class="cursor-pointer font-medium text-slate-800 dark:text-slate-100">Je ne vois pas les boutons de gestion des résultats.</summary>
-                <p class="mt-2">Ces boutons ne sont visibles que pour le rôle <strong>dbcgoq</strong> (voir §1). Demandez à un utilisateur disposant de ce rôle d'effectuer l'opération.</p>
+                <summary class="cursor-pointer font-medium text-slate-800 dark:text-slate-100">Je ne vois pas les boutons de gestion du cadre logique.</summary>
+                <p class="mt-2">La création et la modification sont réservées à superadmin, dbcgoq et service-controle-gestion ; la suppression à superadmin et dbcgoq (voir §1). Demandez à un utilisateur disposant de ce rôle d'effectuer l'opération.</p>
             </details>
         </div>
     </x-doc.section>

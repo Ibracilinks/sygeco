@@ -21,9 +21,10 @@
 
     <x-doc.section id="acces" titre="1. Qui a accès à ce module">
         <p>
-            Le menu <strong>Exercices</strong> (icône 📅) est réservé aux rôles <strong>superadmin</strong> et
-            <strong>dbcgoq</strong> : le groupe de routes complet (liste, création, fiche, modification, activation,
-            export, suppression) est protégé par un contrôle de rôle qui exclut tous les autres profils.
+            Le menu <strong>Exercices</strong> (icône 📅) est réservé aux rôles <strong>superadmin</strong>,
+            <strong>dbcgoq</strong> et <strong>service-controle-gestion</strong> : liste, création, fiche, modification,
+            calendrier, activation et export. La <strong>suppression</strong> reste réservée à superadmin et dbcgoq, et
+            l'envoi de l'<strong>annonce d'ouverture</strong> (§6) au superadmin.
         </p>
         <div class="overflow-x-auto">
             <table class="min-w-full divide-y divide-slate-200 text-sm dark:divide-slate-700">
@@ -35,16 +36,18 @@
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
-                    <tr><td class="py-2 pr-4">Consulter la liste et les fiches</td><td class="py-2 pr-4 font-mono text-xs">view_exercices</td><td class="py-2">superadmin, dbcgoq (en pratique)</td></tr>
-                    <tr><td class="py-2 pr-4">Créer, modifier, supprimer</td><td class="py-2 pr-4 font-mono text-xs">manage_exercices</td><td class="py-2">superadmin, dbcgoq</td></tr>
+                    <tr><td class="py-2 pr-4">Consulter la liste et les fiches</td><td class="py-2 pr-4 font-mono text-xs">view_exercices</td><td class="py-2">superadmin, dbcgoq, service-controle-gestion (en pratique)</td></tr>
+                    <tr><td class="py-2 pr-4">Créer, modifier, régler le calendrier, activer</td><td class="py-2 pr-4 font-mono text-xs">manage_exercices</td><td class="py-2">superadmin, dbcgoq, service-controle-gestion</td></tr>
+                    <tr><td class="py-2 pr-4">Supprimer</td><td class="py-2 pr-4 font-mono text-xs">—</td><td class="py-2">superadmin, dbcgoq</td></tr>
+                    <tr><td class="py-2 pr-4">Annoncer l'ouverture de la saisie</td><td class="py-2 pr-4 font-mono text-xs">—</td><td class="py-2">superadmin</td></tr>
                 </tbody>
             </table>
         </div>
         <x-doc.astuce>
-            Les rôles <em>chef</em>, <em>agent-planification</em> et <em>suivi-evaluation</em> détiennent bien la
+            Les rôles <em>responsable-programme</em>, <em>agent-planification</em> et <em>suivi-evaluation</em> détiennent bien la
             permission <code class="rounded bg-slate-100 px-1 dark:bg-slate-800">view_exercices</code>, mais l'accès au
             module leur reste fermé : cette permission ne leur sert qu'à d'autres écrans (sélecteur d'exercice,
-            référentiel). Le module Exercices lui-même n'est utilisé que par superadmin et dbcgoq.
+            référentiel). Le module Exercices lui-même n'est utilisé que par superadmin, dbcgoq et service-controle-gestion.
         </x-doc.astuce>
     </x-doc.section>
 
@@ -56,11 +59,11 @@
             </div>
             <div class="rounded-lg border border-slate-200 p-4 dark:border-slate-700">
                 <p class="text-sm font-medium text-slate-800 dark:text-slate-100">📊 Fenêtre de mi-parcours</p>
-                <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Période indicative de suivi de l'exécution, couverte par le chapitre <a href="{{ route('documentation.suivi') }}" class="underline">Suivi &amp; évaluation</a>.</p>
+                <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Période de suivi de l'exécution : sa date de fin clôt la saisie du mi-parcours (sauf pour la DBCGOQ et le contrôle de gestion). Couverte par le chapitre <a href="{{ route('documentation.suivi') }}" class="underline">Suivi &amp; évaluation</a>.</p>
             </div>
             <div class="rounded-lg border border-slate-200 p-4 dark:border-slate-700">
                 <p class="text-sm font-medium text-slate-800 dark:text-slate-100">🏁 Fenêtre d'évaluation</p>
-                <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Période indicative du bilan de fin d'exercice, également couverte par le chapitre Suivi &amp; évaluation.</p>
+                <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Période du bilan de fin d'exercice : sa date de fin clôt la saisie de fin d'année (même exception). Également couverte par le chapitre Suivi &amp; évaluation.</p>
             </div>
         </div>
         <p>
@@ -121,9 +124,9 @@
             </table>
         </div>
         <x-doc.astuce type="attention">
-            Ces fenêtres sont désormais <strong>indicatives</strong> : elles affichent un bandeau d'information sur les
-            écrans de saisie et déclenchent les notifications, mais elles ne <strong>bloquent plus</strong> la saisie
-            de l'exécution — celle-ci reste ouverte en permanence, quelle que soit la date. Voir le chapitre
+            Les fenêtres de mi-parcours et d'évaluation affichent un bandeau sur les écrans de saisie et déclenchent
+            les notifications. Côté saisie, la saisie reste ouverte avant et pendant la fenêtre, jusqu'à sa date de fin incluse ; ensuite, seuls la DBCGOQ et le service contrôle de gestion peuvent encore la renseigner. De même, passé la <strong>date limite de saisie</strong>
+            de la programmation, seuls la DBCGOQ et le contrôle de gestion peuvent encore créer une activité. Voir le chapitre
             <a href="{{ route('documentation.suivi') }}" class="font-medium underline">Suivi &amp; évaluation</a>.
         </x-doc.astuce>
     </x-doc.section>
@@ -139,6 +142,12 @@
             <li><strong>Analyse graphique</strong> : structure par niveau, budget par objectif/résultat, activités par statut et par extrant, chronogramme trimestriel, distribution budgétaire par tranche de coût.</li>
         </ul>
         <p>Boutons disponibles : « Utiliser cet exercice », « Exporter (Excel) », « Modifier » (si <code class="rounded bg-slate-100 px-1 dark:bg-slate-800">manage_exercices</code>), « Retour ».</p>
+        <p>
+            Pour le superadmin, la carte « Fenêtre de saisie » propose en plus <strong>« Envoyer le mail à tous »</strong>
+            (ou « Renvoyer l'annonce » si elle est déjà partie), dès que la date d'ouverture est atteinte : tous les
+            utilisateurs reçoivent un e-mail et une notification annonçant l'ouverture de la saisie et la date limite.
+            La fiche affiche ensuite la date d'envoi et le nombre de destinataires.
+        </p>
     </x-doc.section>
 
     <x-doc.section id="actif" titre="7. « Exercice actif » : deux notions à ne pas confondre" chapo="Le mot « actif » recouvre deux mécanismes distincts dans LEAC.">
@@ -187,10 +196,10 @@
 
     <x-doc.section id="impacts" titre="10. Ce que l'exercice déclenche ailleurs dans LEAC" chapo="L'exercice n'est pas qu'un repère calendaire : il pilote plusieurs automatismes.">
         <ul class="list-disc space-y-1.5 pl-5">
-            <li><strong>Ouverture de la saisie</strong> : à la date d'ouverture, tous les comptes non-administrateurs (hors rôle dbcgoq) reçoivent un nouveau mot de passe généré automatiquement et une notification avec leurs accès. Les comptes dbcgoq sont volontairement épargnés, pour ne jamais rendre un compte d'administration inaccessible.</li>
+            <li><strong>Ouverture de la saisie</strong> : à la date d'ouverture, tous les comptes non-administrateurs (hors rôle dbcgoq) reçoivent un nouveau <strong>mot de passe provisoire</strong> et une notification avec leurs accès ; ils devront le remplacer à leur prochaine connexion. Les comptes dbcgoq sont volontairement épargnés, pour ne jamais rendre un compte d'administration inaccessible.</li>
             <li><strong>Relances de date limite</strong> : des rappels sont envoyés aux paliers J-15, J-10, J-7, J-5, J-3, J-2, J-1 et J avant la date limite de saisie.</li>
-            <li><strong>Relance des brouillons</strong> : les chefs ayant des activités restées à l'état « brouillon » sur l'exercice actif reçoivent un rappel, au maximum une fois toutes les 72 heures.</li>
-            <li><strong>Fenêtres de suivi</strong> : l'ouverture du mi-parcours et de l'évaluation notifie les chefs et le DBCGOQ (voir chapitre <a href="{{ route('documentation.suivi') }}" class="underline">Suivi &amp; évaluation</a>).</li>
+            <li><strong>Relance des brouillons</strong> : les responsables de programme ayant des activités restées à l'état « brouillon » sur l'exercice actif reçoivent un rappel, au maximum une fois toutes les 72 heures.</li>
+            <li><strong>Fenêtres de suivi</strong> : l'ouverture du mi-parcours et de l'évaluation notifie les responsables de programme et la DBCGOQ (voir chapitre <a href="{{ route('documentation.suivi') }}" class="underline">Suivi &amp; évaluation</a>).</li>
             <li><strong>Sidebar &amp; tableau de bord</strong> : l'année affichée par défaut est celle du contexte actif de session (§7), avec repli sur l'année civile si aucun exercice n'existe.</li>
         </ul>
     </x-doc.section>

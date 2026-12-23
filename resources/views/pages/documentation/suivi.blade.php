@@ -19,15 +19,15 @@
 
     <x-doc.section id="acces" titre="1. Qui a accès à ce module">
         <p>
-            L'écran est ouvert aux rôles <strong>superadmin</strong>, <strong>dbcgoq</strong>, <strong>chef</strong>,
-            <strong>agent</strong> et <strong>suivi-evaluation</strong>. La capacité réelle à
+            L'écran est ouvert aux rôles <strong>superadmin</strong>, <strong>dbcgoq</strong>, <strong>service-controle-gestion</strong>,
+            <strong>responsable-programme</strong>, <strong>chef-service</strong> et <strong>suivi-evaluation</strong>. La capacité réelle à
             <strong>renseigner</strong> une évaluation dépend toutefois de la permission
             <code class="rounded bg-slate-100 px-1 dark:bg-slate-800">evaluate_activites</code> (ou
             <code class="rounded bg-slate-100 px-1 dark:bg-slate-800">validate_activites</code>), détenue par
-            superadmin, dbcgoq, chef et suivi-evaluation.
+            superadmin, dbcgoq, service-controle-gestion, responsable-programme et suivi-evaluation.
         </p>
         <x-doc.astuce type="attention">
-            Un <strong>agent</strong> seul (sans rôle chef ni dbcgoq) peut consulter l'écran mais <strong>ne peut pas
+            Un <strong>chef de service</strong> (sans rôle plus large) peut consulter l'écran mais <strong>ne peut pas
             renseigner d'évaluation</strong> : il ne détient pas la permission requise. Le message « Vous n'êtes pas
             autorisé à renseigner l'évaluation. » s'affiche s'il tente l'action.
         </x-doc.astuce>
@@ -45,16 +45,17 @@
             </div>
         </div>
         <x-doc.astuce type="attention">
-            Contrairement à une fenêtre qui « fermerait » la saisie, les dates réglées sur l'exercice (module
-            <a href="{{ route('documentation.exercices') }}" class="font-medium underline">Exercices</a>) sont
-            désormais <strong>purement indicatives</strong> : elles affichent un bandeau (fenêtre ouverte ou hors
-            période) et déclenchent une notification d'ouverture, mais <strong>la saisie reste possible en
-            permanence</strong>, avant, pendant et après ces dates.
+            Les dates réglées sur l'exercice (module
+            <a href="{{ route('documentation.exercices') }}" class="font-medium underline">Exercices</a>) déclenchent
+            une notification d'ouverture et un bandeau. La saisie est possible <strong>avant et pendant la fenêtre,
+            jusqu'à sa date de fin incluse</strong>. Passé cette date, elle est <strong>close</strong> : seuls la DBCGOQ
+            et le service contrôle de gestion peuvent encore renseigner la période. Sans date de fin réglée, rien n'est fermé.
         </x-doc.astuce>
         <p>
             Le bandeau affiché en haut de l'écran indique soit <em>« 🟢 Fenêtre de saisie {période} ouverte —
-            jusqu'au JJ/MM/AAAA »</em>, soit <em>« Hors période {période} (JJ/MM/AAAA → JJ/MM/AAAA) — la saisie reste
-            ouverte en permanence »</em>.
+            jusqu'au JJ/MM/AAAA »</em>, soit <em>« ✎ Hors période {période} (JJ/MM/AAAA → JJ/MM/AAAA) — la saisie
+            reste ouverte jusqu'à la date de fin »</em>, soit, une fois la fenêtre passée, <em>« Saisie {période} close
+            depuis le JJ/MM/AAAA »</em> (avec « vous pouvez encore la renseigner » pour la DBCGOQ et le contrôle de gestion).
         </p>
     </x-doc.section>
 
@@ -123,9 +124,10 @@
             <li>Seules les activités au statut <strong>Validé</strong> sont évaluables ; sinon : « Seules les activités validées peuvent être évaluées. »</li>
             <li><strong>superadmin</strong> : toutes les activités.</li>
             <li><strong>dbcgoq</strong> : toutes les activités validées.</li>
-            <li><strong>chef</strong> : son entité et tout son sous-arbre.</li>
+            <li><strong>service-controle-gestion</strong> : toutes les activités validées de l'exercice, sans restriction de structure.</li>
+            <li><strong>responsable-programme</strong> : son entité et tout son sous-arbre.</li>
             <li><strong>suivi-evaluation</strong> : toutes les activités validées de l'exercice, sans restriction de structure.</li>
-            <li><strong>agent</strong> : n'a pas la permission d'évaluer (voir §1).</li>
+            <li><strong>chef-service</strong> : n'a pas la permission d'évaluer (voir §1).</li>
         </ul>
     </x-doc.section>
 
@@ -142,7 +144,7 @@
     <x-doc.section id="difference" titre="7. Différence mi-parcours / fin d'année">
         <ul class="list-disc space-y-1.5 pl-5">
             <li>Les deux évaluations sont <strong>indépendantes</strong> : une saisie de fin d'année n'écrase pas celle de mi-parcours, chacune reste consultable séparément sur son propre écran.</li>
-            <li>Rien n'empêche de revenir modifier l'évaluation de mi-parcours après l'ouverture de la période de fin d'année : la saisie reste ouverte en permanence pour les deux périodes, indépendamment l'une de l'autre.</li>
+            <li>Chaque période se ferme à sa propre date de fin : on peut encore corriger le mi-parcours après l'ouverture de la fin d'année, tant que la date de fin du mi-parcours n'est pas dépassée. Au-delà, seuls la DBCGOQ et le contrôle de gestion peuvent le faire.</li>
             <li>Les indicateurs globaux affichés ailleurs dans l'application (tableau de bord, fiches) reflètent la <strong>dernière évaluation saisie</strong>, qu'elle provienne du mi-parcours ou de la fin d'année.</li>
         </ul>
     </x-doc.section>
@@ -150,7 +152,7 @@
     <x-doc.section id="notifications" titre="8. Notifications d'ouverture de fenêtre">
         <p>
             À la date d'ouverture d'une fenêtre (mi-parcours ou évaluation, réglée sur l'exercice), les rôles
-            <strong>chef</strong> et <strong>dbcgoq</strong> reçoivent une notification (mail et in-app) les invitant à
+            <strong>responsable-programme</strong> et <strong>dbcgoq</strong> reçoivent une notification (mail et in-app) les invitant à
             renseigner l'état d'exécution de leurs activités. Chaque fenêtre n'est notifiée <strong>qu'une seule
             fois</strong> par ouverture.
         </p>
@@ -160,7 +162,7 @@
         <div class="space-y-3">
             <details class="rounded-lg border border-slate-200 p-4 dark:border-slate-700">
                 <summary class="cursor-pointer font-medium text-slate-800 dark:text-slate-100">« Vous n'êtes pas autorisé à renseigner l'évaluation. »</summary>
-                <p class="mt-2">Votre rôle ne détient pas la permission d'évaluation (cas d'un simple agent). Demandez à votre chef ou à la cellule suivi &amp; évaluation de renseigner la donnée.</p>
+                <p class="mt-2">Votre rôle ne détient pas la permission d'évaluation (cas d'un chef de service). Demandez à votre responsable de programme ou à la cellule suivi &amp; évaluation de renseigner la donnée.</p>
             </details>
             <details class="rounded-lg border border-slate-200 p-4 dark:border-slate-700">
                 <summary class="cursor-pointer font-medium text-slate-800 dark:text-slate-100">« Seules les activités validées peuvent être évaluées. »</summary>
@@ -179,7 +181,7 @@
 
     <x-doc.section id="pratiques" titre="10. Bonnes pratiques">
         <ul class="list-disc space-y-1.5 pl-5">
-            <li>Renseignez le suivi <strong>dès que l'activité progresse</strong>, sans attendre la fermeture indicative d'une fenêtre — la saisie reste toujours ouverte.</li>
+            <li>Renseignez le suivi <strong>dès que l'activité progresse</strong>, sans attendre la fin de la fenêtre : passé sa date de fin, la saisie est close pour la plupart des profils.</li>
             <li>Rédigez une <strong>observation utile</strong> : elle constitue la trace qualitative de l'exécution consultée par la Direction Générale.</li>
             <li>Utilisez le filtre <strong>« Non évaluée »</strong> avant l'échéance pour identifier rapidement les activités encore sans saisie.</li>
             <li>Ne confondez pas <strong>mi-parcours</strong> et <strong>fin d'année</strong> : renseignez chaque période sur son propre écran, sans attendre que l'une remplace l'autre.</li>
